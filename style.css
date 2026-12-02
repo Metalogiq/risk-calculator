@@ -1,0 +1,104 @@
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --text: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --series: #257de0;
+  --error: #b3261e;
+  --button: #1b64be;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0b0b;
+    --surface: #191919;
+    --text: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --series: #338ced;
+    --error: #ff8a80;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+h1 { margin: 0 0 16px; font-size: 24px; }
+h2 { margin: 0; font-size: 18px; }
+#inputs, #results {
+  background: var(--surface);
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  padding: 16px;
+}
+#inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.field input {
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--text-secondary);
+  border-radius: 4px;
+}
+.field input[aria-invalid="true"] { border-color: var(--error); }
+.hint { margin: 4px 0 0; font-size: 13px; color: var(--text-secondary); }
+.error { margin: 4px 0 0; font-size: 13px; color: var(--error); }
+.error:empty { display: none; }
+button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 10px 24px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--button);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: default; }
+#status { margin: 0; color: var(--text-secondary); }
+#status:empty { display: none; }
+#output.busy { opacity: 0.4; }
+#chart { position: relative; margin-top: 12px; }
+#chart svg { display: block; width: 100%; }
+#chart text { fill: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+#chart .stat { fill: var(--text); font-size: 14px; font-weight: 600; font-variant-numeric: normal; }
+#chart .halo { stroke: var(--surface); stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }
+#chart .grid { stroke: var(--grid); }
+#chart .axis { stroke: var(--axis); }
+#chart .marker { stroke: var(--text); stroke-width: 2; pointer-events: none; }
+#chart .bar { fill: var(--series); }
+#chart .bar.active { opacity: 0.7; }
+#chart .hit { fill: transparent; }
+#tooltip {
+  position: absolute;
+  top: 0;
+  padding: 6px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--axis);
+  border-radius: 4px;
+}
+#tooltip strong { display: block; }
+details { margin-top: 12px; }
+summary { cursor: pointer; }
+table { margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 2px 16px 2px 0; text-align: right; font-size: 14px; }

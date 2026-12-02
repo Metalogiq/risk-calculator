@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Risk Calculator</h1>
+
+    <form id="inputs" novalidate>
+      <div class="field">
+        <label for="frequency">Frequency</label>
+        <input id="frequency" inputmode="decimal" autocomplete="off" placeholder="0,2" aria-describedby="frequency-hint frequency-error">
+        <p class="hint" id="frequency-hint">Expected events per year. 0,2 is once every 5 years on average.</p>
+        <p class="error" id="frequency-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="minimum">Minimum (DKK)</label>
+        <input id="minimum" inputmode="decimal" autocomplete="off" placeholder="100.000" aria-describedby="minimum-hint minimum-error">
+        <p class="hint" id="minimum-hint">5% of event losses are below this amount.</p>
+        <p class="error" id="minimum-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="maximum">Maximum (DKK)</label>
+        <input id="maximum" inputmode="decimal" autocomplete="off" placeholder="1.000.000" aria-describedby="maximum-hint maximum-error">
+        <p class="hint" id="maximum-hint">5% of event losses are above this amount.</p>
+        <p class="error" id="maximum-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="samples">Samples</label>
+        <input id="samples" inputmode="numeric" autocomplete="off" value="100.000" aria-describedby="samples-hint samples-error">
+        <p class="hint" id="samples-hint">Number of simulated years, 1.000 to 1.000.000.</p>
+        <p class="error" id="samples-error" role="alert"></p>
+      </div>
+      <button id="calculate" type="submit">Calculate</button>
+    </form>
+
+    <section id="results" aria-label="Results">
+      <p id="status" role="status">Enter a risk and press Calculate.</p>
+      <div id="output" hidden>
+        <h2>Annual loss distribution</h2>
+        <p class="hint" id="run-inputs"></p>
+        <div id="chart"></div>
+        <details>
+          <summary>Show histogram as a table</summary>
+          <table>
+            <thead><tr><th scope="col">Annual loss from</th><th scope="col">to</th><th scope="col">Share of samples</th></tr></thead>
+            <tbody id="bins"></tbody>
+          </table>
+        </details>
+      </div>
+    </section>
+  </main>
+  <script src="simulation.js"></script>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
